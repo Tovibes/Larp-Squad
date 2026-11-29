@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HallRide | Shuttle demo</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #172033; background: #f3f6fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #123d35; color: white; padding: 1.5rem max(1rem, calc((100% - 900px) / 2)); }
+    header p { margin: .35rem 0 0; color: #d7eee7; }
+    main { max-width: 900px; margin: 1.5rem auto; padding: 0 1rem 2rem; display: grid; gap: 1rem; }
+    section { background: white; border: 1px solid #dce3eb; border-radius: 12px; padding: 1.2rem; }
+    h1, h2, p { margin-top: 0; }
+    h1 { margin-bottom: 0; font-size: 1.6rem; }
+    h2 { font-size: 1.15rem; margin-bottom: .8rem; }
+    .tag { display: inline-block; background: #e3f5eb; color: #155b3e; border-radius: 999px; padding: .25rem .65rem; font-weight: 650; }
+    .muted, small { color: #536174; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    button { border: 0; border-radius: 8px; background: #145c48; color: white; padding: .7rem 1rem; font: inherit; font-weight: 650; cursor: pointer; }
+    button:hover { background: #0d4637; }
+    button:focus-visible { outline: 3px solid #f0ae35; outline-offset: 3px; }
+    button.secondary { background: #e8edf2; color: #172033; }
+    button.secondary:hover { background: #dce3eb; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; border-bottom: 1px solid #e5eaf0; padding: .65rem .4rem; }
+    th { color: #536174; font-size: .9rem; }
+    footer { font-size: .9rem; line-height: 1.5; }
+    @media (max-width: 520px) { th:nth-child(3), td:nth-child(3) { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>HallRide</h1>
+    <p>Campus shuttle information · Demo prototype</p>
+  </header>
+  <main>
+    <section aria-labelledby="trip-title">
+      <div class="row">
+        <div>
+          <h2 id="trip-title">Samuel Akande Hall → Main Campus</h2>
+          <p class="muted">Sample route for illustration; the pilot route still needs approval.</p>
+        </div>
+        <span class="tag">Boarding</span>
+      </div>
+      <p><strong>Next departure:</strong> 10:30 AM</p>
+      <p class="muted">Status last updated: 10:12 AM · Sample information</p>
+    </section>
+
+    <section aria-labelledby="queue-title">
+      <div class="row">
+        <div>
+          <h2 id="queue-title">Queue at Samuel Akande Hall</h2>
+          <p><strong><span id="queue-count">4</span> students waiting</strong></p>
+          <p id="queue-message" class="muted" aria-live="polite">You are not in the queue.</p>
+        </div>
+        <button id="queue-button" type="button">Join queue</button>
+      </div>
+      <small>Queue position does not guarantee a seat. The driver’s instructions and vehicle capacity take priority.</small>
+    </section>
+
+    <section aria-labelledby="schedule-title">
+      <h2 id="schedule-title">Example timetable</h2>
+      <table>
+        <thead><tr><th scope="col">Stop</th><th scope="col">Departure</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td>Samuel Akande Hall</td><td>10:30 AM</td><td>Boarding</td></tr>
+          <tr><td>Main Campus</td><td>10:50 AM</td><td>Scheduled</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <footer class="muted">This is a front-end example with sample data. Queue changes stay in this page and are not sent to a server. Dispatch decisions remain with the transport coordinator.</footer>
+  </main>
+  <script>
+    let waiting = 4;
+    let joined = false;
+    const count = document.querySelector("#queue-count");
+    const message = document.querySelector("#queue-message");
+    const button = document.querySelector("#queue-button");
+    button.addEventListener("click", () => {
+      joined = !joined;
+      waiting += joined ? 1 : -1;
+      count.textContent = String(waiting);
+      message.textContent = joined
+        ? `You are in the queue at position ${waiting}. This is a demo only.`
+        : "You are not in the queue.";
+      button.textContent = joined ? "Leave queue" : "Join queue";
+      button.classList.toggle("secondary", joined);
+    });
+  </script>
+</body>
+</html>
