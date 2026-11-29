@@ -1,0 +1,1 @@
+console.log("This is the Larp Squad, and we are ready to code..");
